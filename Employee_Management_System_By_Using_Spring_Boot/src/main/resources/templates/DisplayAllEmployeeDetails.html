@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<center><h1>Employee Details...</h1>
+<form action="filterby">
+<input placeholder="Search By Using Name or Emailid or Gender or Address" name="filter">
+<input type="submit" value ="Search">
+</form>
+<table border="1">
+	<thead>
+		<tr>
+			<th>Employee Id</th>
+			<th>Employee Deptno</th>
+			<th>Employee Name</th>
+			<th>Employee EmailId</th>
+			<th>Employee Mobile Number</th>
+			<th>Employee Salary</th>
+			<th>Employee Gender</th>
+			<th>Employee Address</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="employee:${allEmployeeDetails}">
+			<td th:text="${employee.empId}"></td>
+			<td th:text="${employee.deptno}"></td>
+			<td th:text="${employee.empname}"></td>
+			<td th:text="${employee.empemailid}"></td>
+			<td th:text="${employee.mobilenumber}"></td>
+			<td th:text="${employee.salary}"></td>
+			<td th:text="${employee.gender}"></td>
+			<td th:text="${employee.address}"></td>
+			<td>
+				<form action="getbyusingid">
+				    <input th:value="${employee.empId}" hidden ="true" name="empid">
+					<input type="submit" value="Update">
+				</form>
+			</td>
+			<td>
+				<form action="deleteById" >
+					<input th:value="${employee.empId}" hidden="true" name="empid">
+					<input type="submit" value="Delete">
+				</form>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</center>
+</body>
+</html>
